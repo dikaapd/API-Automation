@@ -4,19 +4,19 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "mocha tests --reporter mochawesome"
+    "API-Automation_Session7": "mocha API-Automation_Session7 --reporter mochawesome"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "ajv": "^8.20.0",
-    "mochawesome": "^8.0.1"
+    "ajv": "^8.20.0"
   },
   "devDependencies": {
     "chai": "^6.2.2",
-    "mocha": "^11.8.0"
+    "mocha": "^11.8.0",
+    "mochawesome": "^8.0.1"
   },
   "repository": {
     "type": "git",

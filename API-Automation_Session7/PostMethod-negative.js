@@ -48,24 +48,6 @@ describe("Add User Feature", function () {
     expect(response.status).to.equal(400);
     expect(responseBody.error).to.equal("Missing username or age");
   });
-  it("Add User Negative - Duplicate Username", async function () {
-    const response = await fetch(`${baseUrl}/add-user`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({
-        username: "Test User 1",
-        age: 999,
-      }),
-    });
-    const responseBody = await response.json();
-    console.log(responseBody);
-    expect(response.status).to.equal(409);
-    expect(responseBody).to.have.property("error");
-    expect(responseBody.error).to.equal("Username already exists");
-  });
 
   it("Add User Negative - Invalid Age", async function () {
     const response = await fetch(`${baseUrl}/add-user`, {
@@ -87,5 +69,25 @@ describe("Add User Feature", function () {
 
     expect(response.status).to.equal(400);
     expect(responseBody.message).to.equal("Age must be numeric, not text!");
+  });
+
+  it("Add User Negative - Duplicate Username", async function () {
+    const response = await fetch(`${baseUrl}/add-user`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        username: "Test User 1",
+        age: 999,
+      }),
+    });
+    const responseBody = await response.json();
+
+    console.log(responseBody);
+    expect(response.status).to.equal(409);
+    expect(responseBody).to.have.property("error");
+    expect(responseBody.error).to.equal("Username already exists");
   });
 });

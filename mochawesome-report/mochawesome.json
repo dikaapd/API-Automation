@@ -1,0 +1,278 @@
+{
+  "stats": {
+    "suites": 3,
+    "tests": 8,
+    "passes": 7,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-08-18T10:01:44.972Z",
+    "end": "2026-08-18T10:01:48.204Z",
+    "duration": 3232,
+    "testsRegistered": 8,
+    "passPercent": 87.5,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "2b771be4-5834-46a2-b957-8a53c7b0ee85",
+      "title": "",
+      "fullFile": "",
+      "file": "",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "113c09c8-b03e-44d6-ba96-75c6175efa3b",
+          "title": "Login Feature",
+          "fullFile": "C:\\Users\\Liev\\Downloads\\DigitalSkola\\Homework-session7\\API-Automation_Session7\\GetMethod.js",
+          "file": "\\API-Automation_Session7\\GetMethod.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Login Valid",
+              "fullTitle": "Login Feature Login Valid",
+              "timedOut": false,
+              "duration": 715,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const response = await fetch(`${baseUrl}/login`, {\n  headers: {\n    \"Content-Type\": \"application/json\",\n  },\n  method: \"POST\",\n  body: JSON.stringify({\n    username: \"admin\",\n    password: \"admin\",\n  }),\n});\nexpect(response.status).to.equal(200);\nconst data = await response.json();\nconsole.log(data);\nexpect(data.message).to.eql(\"Login successful\");\ntoken = data.token;\n// console.log(token);",
+              "err": {},
+              "uuid": "bc2adb1b-ccbe-4a90-9752-52948603e1e7",
+              "parentUUID": "113c09c8-b03e-44d6-ba96-75c6175efa3b",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Get User",
+              "fullTitle": "Login Feature Get User",
+              "timedOut": false,
+              "duration": 764,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const response = await fetch(`${baseUrl}/users`, {\n  headers: {\n    \"Content-Type\": \"application/json\",\n    authorization: `Bearer ${token}`,\n  },\n});\nexpect(response.status).to.equal(200);\nconst data = await response.json();\nconsole.log(data);",
+              "err": {},
+              "uuid": "433608a5-eaba-4b51-9914-c5d1882dcd04",
+              "parentUUID": "113c09c8-b03e-44d6-ba96-75c6175efa3b",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "bc2adb1b-ccbe-4a90-9752-52948603e1e7",
+            "433608a5-eaba-4b51-9914-c5d1882dcd04"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 1479,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        },
+        {
+          "uuid": "cf89af27-d0ff-4c25-a799-33ca6a3600b7",
+          "title": "Add User Feature",
+          "fullFile": "C:\\Users\\Liev\\Downloads\\DigitalSkola\\Homework-session7\\API-Automation_Session7\\PostMethod-negative.js",
+          "file": "\\API-Automation_Session7\\PostMethod-negative.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Login Valid",
+              "fullTitle": "Add User Feature Login Valid",
+              "timedOut": false,
+              "duration": 235,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const response = await fetch(`${baseUrl}/login`, {\n  headers: {\n    \"Content-Type\": \"application/json\",\n  },\n  method: \"POST\",\n  body: JSON.stringify({\n    username: \"admin\",\n    password: \"admin\",\n  }),\n});\nexpect(response.status).to.equal(200);\nconst data = await response.json();\nconsole.log(data);\nexpect(data.message).to.eql(\"Login successful\");\ntoken = data.token;\n// console.log(token);",
+              "err": {},
+              "uuid": "67255e43-36fd-4665-8f8d-ed85e4c66d3f",
+              "parentUUID": "cf89af27-d0ff-4c25-a799-33ca6a3600b7",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Add User Negative - Empty Username",
+              "fullTitle": "Add User Feature Add User Negative - Empty Username",
+              "timedOut": false,
+              "duration": 217,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const response = await fetch(`${baseUrl}/add-user`, {\n  method: \"POST\",\n  headers: {\n    \"Content-Type\": \"application/json\",\n    Authorization: `Bearer ${token}`,\n  },\n  body: JSON.stringify({\n    username: \"\",\n    age: 25,\n  }),\n});\nconst responseBody = await response.json();\nconsole.log(responseBody);\nexpect(response.status).to.equal(400);\nexpect(responseBody.error).to.equal(\"Missing username or age\");",
+              "err": {},
+              "uuid": "dd33afa3-a619-4571-bca5-15623845104c",
+              "parentUUID": "cf89af27-d0ff-4c25-a799-33ca6a3600b7",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Add User Negative - Duplicate Username",
+              "fullTitle": "Add User Feature Add User Negative - Duplicate Username",
+              "timedOut": false,
+              "duration": 419,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "const response = await fetch(`${baseUrl}/add-user`, {\n  method: \"POST\",\n  headers: {\n    \"Content-Type\": \"application/json\",\n    Authorization: `Bearer ${token}`,\n  },\n  body: JSON.stringify({\n    username: \"Test User 1\",\n    age: 999,\n  }),\n});\nconst responseBody = await response.json();\nconsole.log(responseBody);\nexpect(response.status).to.equal(409);\nexpect(responseBody).to.have.property(\"error\");\nexpect(responseBody.error).to.equal(\"Username already exists\");",
+              "err": {
+                "message": "AssertionError: expected 201 to equal 409",
+                "estack": "AssertionError: expected 201 to equal 409\n    at Context.<anonymous> (API-Automation_Session7\\PostMethod-negative.js:65:32)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+                "diff": "- 201\n+ 409\n"
+              },
+              "uuid": "2b218b96-092d-47ac-b4a5-ffd28f328cc0",
+              "parentUUID": "cf89af27-d0ff-4c25-a799-33ca6a3600b7",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Add User Negative - Invalid Age",
+              "fullTitle": "Add User Feature Add User Negative - Invalid Age",
+              "timedOut": false,
+              "duration": 234,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const response = await fetch(`${baseUrl}/add-user`, {\n  method: \"POST\",\n  headers: {\n    \"Content-Type\": \"application/json\",\n    Authorization: `Bearer ${token}`,\n  },\n  body: JSON.stringify({\n    username: \"Test User 2\",\n    age: \"abc\",\n  }),\n});\nconst responseBody = await response.json();\nconsole.log(\"Status:\", response.status);\nconsole.log(\"Response:\", responseBody);\nexpect(response.status).to.equal(400);\nexpect(responseBody.message).to.equal(\"Age must be numeric, not text!\");",
+              "err": {},
+              "uuid": "db5250d6-206c-4680-9ecb-35010c25bb17",
+              "parentUUID": "cf89af27-d0ff-4c25-a799-33ca6a3600b7",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "67255e43-36fd-4665-8f8d-ed85e4c66d3f",
+            "dd33afa3-a619-4571-bca5-15623845104c",
+            "db5250d6-206c-4680-9ecb-35010c25bb17"
+          ],
+          "failures": [
+            "2b218b96-092d-47ac-b4a5-ffd28f328cc0"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 1105,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        },
+        {
+          "uuid": "9ca9091d-b8be-4f82-8cbf-52e72eb7c2cb",
+          "title": "Add User Feature",
+          "fullFile": "C:\\Users\\Liev\\Downloads\\DigitalSkola\\Homework-session7\\API-Automation_Session7\\PostMethod-positive.js",
+          "file": "\\API-Automation_Session7\\PostMethod-positive.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Login Valid",
+              "fullTitle": "Add User Feature Login Valid",
+              "timedOut": false,
+              "duration": 243,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const response = await fetch(`${baseUrl}/login`, {\n  headers: {\n    \"Content-Type\": \"application/json\",\n  },\n  method: \"POST\",\n  body: JSON.stringify({\n    username: \"admin\",\n    password: \"admin\",\n  }),\n});\nexpect(response.status).to.equal(200);\nconst data = await response.json();\nconsole.log(data);\nexpect(data.message).to.eql(\"Login successful\");\ntoken = data.token;\n// console.log(token);",
+              "err": {},
+              "uuid": "74ae679f-8ce7-46cf-969a-4645f8f7f420",
+              "parentUUID": "9ca9091d-b8be-4f82-8cbf-52e72eb7c2cb",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Add User positive",
+              "fullTitle": "Add User Feature Add User positive",
+              "timedOut": false,
+              "duration": 398,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const response = await fetch(`${baseUrl}/add-user`, {\n  headers: {\n    \"Content-Type\": \"application/json\",\n    Authorization: `Bearer ${token}`,\n  },\n  method: \"POST\",\n  body: JSON.stringify({\n    username: \"Test User 1\",\n    age: 999,\n  }),\n});\nexpect(response.status).to.equal(201);\nconst data = await response.json();\nconsole.log(data);\nexpect(data.message).to.eql(\"User successfully added, Hi Test User 1!\");",
+              "err": {},
+              "uuid": "9829940e-2e43-45a1-8065-260499130d44",
+              "parentUUID": "9ca9091d-b8be-4f82-8cbf-52e72eb7c2cb",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "74ae679f-8ce7-46cf-969a-4645f8f7f420",
+            "9829940e-2e43-45a1-8065-260499130d44"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 641,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.8.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.0.1"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}
