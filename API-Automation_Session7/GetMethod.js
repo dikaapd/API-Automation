@@ -6,7 +6,7 @@ const baseUrl = "https://belajar-bareng.onrender.com/api";
 
 let token;
 
-describe("Login Feature", function () {
+describe("View User Feature", function () {
   it("Login Valid", async function () {
     const response = await fetch(`${baseUrl}/login`, {
       headers: {
