@@ -5,9 +5,9 @@
     "passes": 7,
     "pending": 0,
     "failures": 1,
-    "start": "2026-08-18T10:22:05.587Z",
-    "end": "2026-08-18T10:22:08.755Z",
-    "duration": 3168,
+    "start": "2026-08-18T10:24:43.757Z",
+    "end": "2026-08-18T10:24:46.863Z",
+    "duration": 3106,
     "testsRegistered": 8,
     "passPercent": 87.5,
     "pendingPercent": 0,
@@ -18,7 +18,7 @@
   },
   "results": [
     {
-      "uuid": "e815d199-ed2b-4355-9f18-8d1ad0213ff0",
+      "uuid": "13c07601-e704-4055-ae7d-6475151cddf1",
       "title": "",
       "fullFile": "",
       "file": "",
@@ -27,8 +27,8 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "e6e2e9b1-9081-4b5f-9eac-4484956b9f3e",
-          "title": "Login Feature",
+          "uuid": "1200dc9e-5391-4b9c-8e8f-ed3244237889",
+          "title": "View User Feature",
           "fullFile": "C:\\Users\\Liev\\Downloads\\DigitalSkola\\Homework-session7\\API-Automation_Session7\\GetMethod.js",
           "file": "\\API-Automation_Session7\\GetMethod.js",
           "beforeHooks": [],
@@ -36,9 +36,9 @@
           "tests": [
             {
               "title": "Login Valid",
-              "fullTitle": "Login Feature Login Valid",
+              "fullTitle": "View User Feature Login Valid",
               "timedOut": false,
-              "duration": 332,
+              "duration": 331,
               "state": "passed",
               "speed": "slow",
               "pass": true,
@@ -47,16 +47,16 @@
               "context": null,
               "code": "const response = await fetch(`${baseUrl}/login`, {\n  headers: {\n    \"Content-Type\": \"application/json\",\n  },\n  method: \"POST\",\n  body: JSON.stringify({\n    username: \"admin\",\n    password: \"admin\",\n  }),\n});\nexpect(response.status).to.equal(200);\nconst data = await response.json();\nconsole.log(data);\nexpect(data.message).to.eql(\"Login successful\");\ntoken = data.token;\n// console.log(token);",
               "err": {},
-              "uuid": "2f97a1e3-f7e0-4e58-a0b2-2125ca1e660e",
-              "parentUUID": "e6e2e9b1-9081-4b5f-9eac-4484956b9f3e",
+              "uuid": "db4f3c6d-3eb9-4e6c-be68-42a1be44092c",
+              "parentUUID": "1200dc9e-5391-4b9c-8e8f-ed3244237889",
               "isHook": false,
               "skipped": false
             },
             {
               "title": "Get User",
-              "fullTitle": "Login Feature Get User",
+              "fullTitle": "View User Feature Get User",
               "timedOut": false,
-              "duration": 736,
+              "duration": 765,
               "state": "passed",
               "speed": "slow",
               "pass": true,
@@ -65,27 +65,27 @@
               "context": null,
               "code": "const response = await fetch(`${baseUrl}/users`, {\n  headers: {\n    \"Content-Type\": \"application/json\",\n    authorization: `Bearer ${token}`,\n  },\n});\nexpect(response.status).to.equal(200);\nconst data = await response.json();\nconsole.log(data);",
               "err": {},
-              "uuid": "08a9de6b-c3b4-4b4f-8644-8a7d7047eec4",
-              "parentUUID": "e6e2e9b1-9081-4b5f-9eac-4484956b9f3e",
+              "uuid": "6261fbaa-ff25-4963-953e-bc625e19a32e",
+              "parentUUID": "1200dc9e-5391-4b9c-8e8f-ed3244237889",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
           "passes": [
-            "2f97a1e3-f7e0-4e58-a0b2-2125ca1e660e",
-            "08a9de6b-c3b4-4b4f-8644-8a7d7047eec4"
+            "db4f3c6d-3eb9-4e6c-be68-42a1be44092c",
+            "6261fbaa-ff25-4963-953e-bc625e19a32e"
           ],
           "failures": [],
           "pending": [],
           "skipped": [],
-          "duration": 1068,
+          "duration": 1096,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000
         },
         {
-          "uuid": "40fca02b-e53b-4619-9e42-978fc1be5547",
+          "uuid": "26b2992a-f1ba-41cf-8334-977b918a00fb",
           "title": "Add User Feature",
           "fullFile": "C:\\Users\\Liev\\Downloads\\DigitalSkola\\Homework-session7\\API-Automation_Session7\\PostMethod-negative.js",
           "file": "\\API-Automation_Session7\\PostMethod-negative.js",
@@ -96,7 +96,7 @@
               "title": "Login Valid",
               "fullTitle": "Add User Feature Login Valid",
               "timedOut": false,
-              "duration": 588,
+              "duration": 570,
               "state": "passed",
               "speed": "slow",
               "pass": true,
@@ -105,8 +105,8 @@
               "context": null,
               "code": "const response = await fetch(`${baseUrl}/login`, {\n  headers: {\n    \"Content-Type\": \"application/json\",\n  },\n  method: \"POST\",\n  body: JSON.stringify({\n    username: \"admin\",\n    password: \"admin\",\n  }),\n});\nexpect(response.status).to.equal(200);\nconst data = await response.json();\nconsole.log(data);\nexpect(data.message).to.eql(\"Login successful\");\ntoken = data.token;\n// console.log(token);",
               "err": {},
-              "uuid": "a3929068-78da-4c7d-8488-9caa930f953c",
-              "parentUUID": "40fca02b-e53b-4619-9e42-978fc1be5547",
+              "uuid": "704eea4b-8260-4be0-b5a0-f0dd03b23d9f",
+              "parentUUID": "26b2992a-f1ba-41cf-8334-977b918a00fb",
               "isHook": false,
               "skipped": false
             },
@@ -114,7 +114,7 @@
               "title": "Add User Negative - Empty Username",
               "fullTitle": "Add User Feature Add User Negative - Empty Username",
               "timedOut": false,
-              "duration": 219,
+              "duration": 207,
               "state": "passed",
               "speed": "slow",
               "pass": true,
@@ -123,8 +123,8 @@
               "context": null,
               "code": "const response = await fetch(`${baseUrl}/add-user`, {\n  method: \"POST\",\n  headers: {\n    \"Content-Type\": \"application/json\",\n    Authorization: `Bearer ${token}`,\n  },\n  body: JSON.stringify({\n    username: \"\",\n    age: 25,\n  }),\n});\nconst responseBody = await response.json();\nconsole.log(responseBody);\nexpect(response.status).to.equal(400);\nexpect(responseBody.error).to.equal(\"Missing username or age\");",
               "err": {},
-              "uuid": "c2ce4586-53a0-4f87-8741-07cf7886ba48",
-              "parentUUID": "40fca02b-e53b-4619-9e42-978fc1be5547",
+              "uuid": "9da37949-d222-436f-a1d5-cc6c4c774737",
+              "parentUUID": "26b2992a-f1ba-41cf-8334-977b918a00fb",
               "isHook": false,
               "skipped": false
             },
@@ -132,7 +132,7 @@
               "title": "Add User Negative - Invalid Age",
               "fullTitle": "Add User Feature Add User Negative - Invalid Age",
               "timedOut": false,
-              "duration": 221,
+              "duration": 205,
               "state": "passed",
               "speed": "slow",
               "pass": true,
@@ -141,8 +141,8 @@
               "context": null,
               "code": "const response = await fetch(`${baseUrl}/add-user`, {\n  method: \"POST\",\n  headers: {\n    \"Content-Type\": \"application/json\",\n    Authorization: `Bearer ${token}`,\n  },\n  body: JSON.stringify({\n    username: \"Test User 2\",\n    age: \"abc\",\n  }),\n});\nconst responseBody = await response.json();\nconsole.log(\"Status:\", response.status);\nconsole.log(\"Response:\", responseBody);\nexpect(response.status).to.equal(400);\nexpect(responseBody.message).to.equal(\"Age must be numeric, not text!\");",
               "err": {},
-              "uuid": "3a8b5f69-5d31-4393-b5a2-9a18f3699816",
-              "parentUUID": "40fca02b-e53b-4619-9e42-978fc1be5547",
+              "uuid": "1489b10b-2ab0-4030-92fe-524393eed952",
+              "parentUUID": "26b2992a-f1ba-41cf-8334-977b918a00fb",
               "isHook": false,
               "skipped": false
             },
@@ -150,7 +150,7 @@
               "title": "Add User Negative - Duplicate Username",
               "fullTitle": "Add User Feature Add User Negative - Duplicate Username",
               "timedOut": false,
-              "duration": 419,
+              "duration": 415,
               "state": "failed",
               "speed": null,
               "pass": false,
@@ -163,30 +163,30 @@
                 "estack": "AssertionError: expected 201 to equal 409\n    at Context.<anonymous> (API-Automation_Session7\\PostMethod-negative.js:89:32)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
                 "diff": "- 201\n+ 409\n"
               },
-              "uuid": "f4694aa0-c6cf-420f-bc73-dcdc2871a59f",
-              "parentUUID": "40fca02b-e53b-4619-9e42-978fc1be5547",
+              "uuid": "82e394e0-5d7a-4473-925e-c384275ec095",
+              "parentUUID": "26b2992a-f1ba-41cf-8334-977b918a00fb",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
           "passes": [
-            "a3929068-78da-4c7d-8488-9caa930f953c",
-            "c2ce4586-53a0-4f87-8741-07cf7886ba48",
-            "3a8b5f69-5d31-4393-b5a2-9a18f3699816"
+            "704eea4b-8260-4be0-b5a0-f0dd03b23d9f",
+            "9da37949-d222-436f-a1d5-cc6c4c774737",
+            "1489b10b-2ab0-4030-92fe-524393eed952"
           ],
           "failures": [
-            "f4694aa0-c6cf-420f-bc73-dcdc2871a59f"
+            "82e394e0-5d7a-4473-925e-c384275ec095"
           ],
           "pending": [],
           "skipped": [],
-          "duration": 1447,
+          "duration": 1397,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000
         },
         {
-          "uuid": "a7f7bd95-edc2-4241-bd90-afd68c9e9935",
+          "uuid": "1bd013e1-a314-45c9-b542-9a11f5c9912e",
           "title": "Add User Feature",
           "fullFile": "C:\\Users\\Liev\\Downloads\\DigitalSkola\\Homework-session7\\API-Automation_Session7\\PostMethod-positive.js",
           "file": "\\API-Automation_Session7\\PostMethod-positive.js",
@@ -197,7 +197,7 @@
               "title": "Login Valid",
               "fullTitle": "Add User Feature Login Valid",
               "timedOut": false,
-              "duration": 232,
+              "duration": 209,
               "state": "passed",
               "speed": "slow",
               "pass": true,
@@ -206,8 +206,8 @@
               "context": null,
               "code": "const response = await fetch(`${baseUrl}/login`, {\n  headers: {\n    \"Content-Type\": \"application/json\",\n  },\n  method: \"POST\",\n  body: JSON.stringify({\n    username: \"admin\",\n    password: \"admin\",\n  }),\n});\nexpect(response.status).to.equal(200);\nconst data = await response.json();\nconsole.log(data);\nexpect(data.message).to.eql(\"Login successful\");\ntoken = data.token;\n// console.log(token);",
               "err": {},
-              "uuid": "915df238-9bec-4e2a-999a-a8b23cd53860",
-              "parentUUID": "a7f7bd95-edc2-4241-bd90-afd68c9e9935",
+              "uuid": "9e8191c6-75bb-4ad0-8797-1c2471e1c746",
+              "parentUUID": "1bd013e1-a314-45c9-b542-9a11f5c9912e",
               "isHook": false,
               "skipped": false
             },
@@ -215,7 +215,7 @@
               "title": "Add User positive",
               "fullTitle": "Add User Feature Add User positive",
               "timedOut": false,
-              "duration": 414,
+              "duration": 399,
               "state": "passed",
               "speed": "slow",
               "pass": true,
@@ -224,21 +224,21 @@
               "context": null,
               "code": "const response = await fetch(`${baseUrl}/add-user`, {\n  headers: {\n    \"Content-Type\": \"application/json\",\n    Authorization: `Bearer ${token}`,\n  },\n  method: \"POST\",\n  body: JSON.stringify({\n    username: \"Test User 1\",\n    age: 999,\n  }),\n});\nexpect(response.status).to.equal(201);\nconst data = await response.json();\nconsole.log(data);\nexpect(data.message).to.eql(\"User successfully added, Hi Test User 1!\");",
               "err": {},
-              "uuid": "6c8694ab-f726-4961-aa9b-a2405c208862",
-              "parentUUID": "a7f7bd95-edc2-4241-bd90-afd68c9e9935",
+              "uuid": "96e7e750-26ba-4f50-8460-fe2d3b50a8bf",
+              "parentUUID": "1bd013e1-a314-45c9-b542-9a11f5c9912e",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
           "passes": [
-            "915df238-9bec-4e2a-999a-a8b23cd53860",
-            "6c8694ab-f726-4961-aa9b-a2405c208862"
+            "9e8191c6-75bb-4ad0-8797-1c2471e1c746",
+            "96e7e750-26ba-4f50-8460-fe2d3b50a8bf"
           ],
           "failures": [],
           "pending": [],
           "skipped": [],
-          "duration": 646,
+          "duration": 608,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000
