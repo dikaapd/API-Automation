@@ -1,6 +1,9 @@
 {
   "name": "mocha",
   "version": "1.0.0",
+  "config": {
+    "baseUrl": "https://belajar-bareng.onrender.com/api"
+  },
   "description": "",
   "main": "index.js",
   "scripts": {

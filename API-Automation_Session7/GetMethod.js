@@ -1,8 +1,7 @@
 const { describe } = require("mocha");
 const assert = require("assert");
 const { expect } = require("chai");
-
-const baseUrl = "https://belajar-bareng.onrender.com/api";
+const baseUrl = process.env.npm_package_config_baseUrl;
 
 let token;
 
