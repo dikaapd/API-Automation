@@ -21,11 +21,9 @@ describe("View User Feature", function () {
     expect(response.status).to.equal(200);
 
     const data = await response.json();
-    console.log(data);
     expect(data.message).to.eql("Login successful");
 
     token = data.token;
-    // console.log(token);
   });
 
   it("Get User", async function () {
@@ -39,6 +37,5 @@ describe("View User Feature", function () {
     expect(response.status).to.equal(200);
 
     const data = await response.json();
-    console.log(data);
   });
 });

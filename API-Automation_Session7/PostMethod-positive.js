@@ -21,11 +21,9 @@ describe("Add User Feature", function () {
     expect(response.status).to.equal(200);
 
     const data = await response.json();
-    console.log(data);
     expect(data.message).to.eql("Login successful");
 
     token = data.token;
-    // console.log(token);
   });
 
   it("Add User positive", async function () {
@@ -44,7 +42,6 @@ describe("Add User Feature", function () {
     expect(response.status).to.equal(201);
 
     const data = await response.json();
-    console.log(data);
 
     expect(data.message).to.eql("User successfully added, Hi Test User 1!");
   });
