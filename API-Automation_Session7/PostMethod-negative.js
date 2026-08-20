@@ -21,11 +21,9 @@ describe("Add User Feature", function () {
     expect(response.status).to.equal(200);
 
     const data = await response.json();
-    console.log(data);
     expect(data.message).to.eql("Login successful");
 
     token = data.token;
-    // console.log(token);
   });
 
   it("Add User Negative - Empty Username", async function () {
@@ -42,8 +40,6 @@ describe("Add User Feature", function () {
     });
 
     const responseBody = await response.json();
-
-    console.log(responseBody);
 
     expect(response.status).to.equal(400);
     expect(responseBody.error).to.equal("Missing username or age");
@@ -64,9 +60,6 @@ describe("Add User Feature", function () {
 
     const responseBody = await response.json();
 
-    console.log("Status:", response.status);
-    console.log("Response:", responseBody);
-
     expect(response.status).to.equal(400);
     expect(responseBody.message).to.equal("Age must be numeric, not text!");
   });
@@ -85,7 +78,6 @@ describe("Add User Feature", function () {
     });
     const responseBody = await response.json();
 
-    console.log(responseBody);
     expect(response.status).to.equal(409);
     expect(responseBody).to.have.property("error");
     expect(responseBody.error).to.equal("Username already exists");
