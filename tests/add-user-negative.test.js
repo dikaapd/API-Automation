@@ -11,8 +11,8 @@ describe("Add User feature (negative)", function () {
   it("TC-API-04 Empty username returns 400", async function () {
     const response = await addUser(token, { username: "", age: 25 });
 
-    expect(response.status).to.equal(400);
     const data = await response.json();
+    expect(response.status, JSON.stringify(data)).to.equal(400);
     expect(data.error).to.equal("Missing username or age");
   });
 
@@ -22,8 +22,8 @@ describe("Add User feature (negative)", function () {
       age: "abc",
     });
 
-    expect(response.status).to.equal(400);
     const data = await response.json();
+    expect(response.status, JSON.stringify(data)).to.equal(400);
     expect(data.message).to.equal("Age must be numeric, not text!");
   });
 
@@ -31,13 +31,13 @@ describe("Add User feature (negative)", function () {
     // Arrange: create the user first, so the test does not rely on old data.
     const username = uniqueUsername();
     const first = await addUser(token, { username, age: 30 });
-    expect(first.status).to.equal(201);
+    expect(first.status, await first.clone().text()).to.equal(201);
 
     // Act: add the same username again.
     const response = await addUser(token, { username, age: 30 });
 
-    expect(response.status).to.equal(409);
     const data = await response.json();
+    expect(response.status, JSON.stringify(data)).to.equal(409);
     expect(data.error).to.equal("Username already exists");
   });
 });

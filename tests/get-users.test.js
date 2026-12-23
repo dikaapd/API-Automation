@@ -6,9 +6,9 @@ describe("View User feature", function () {
 
   it("TC-API-01 Login with valid credentials returns a token", async function () {
     const response = await login();
-    expect(response.status).to.equal(200);
-
     const data = await response.json();
+
+    expect(response.status, JSON.stringify(data)).to.equal(200);
     expect(data.message).to.equal("Login successful");
     expect(data.token).to.be.a("string").and.not.be.empty;
   });
@@ -19,6 +19,6 @@ describe("View User feature", function () {
       headers: { Authorization: `Bearer ${token}` },
     });
 
-    expect(response.status).to.equal(200);
+    expect(response.status, await response.clone().text()).to.equal(200);
   });
 });

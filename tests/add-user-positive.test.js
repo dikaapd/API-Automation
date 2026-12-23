@@ -12,8 +12,8 @@ describe("Add User feature (positive)", function () {
     const username = uniqueUsername();
     const response = await addUser(token, { username, age: 25 });
 
-    expect(response.status).to.equal(201);
     const data = await response.json();
+    expect(response.status, JSON.stringify(data)).to.equal(201);
     expect(data.message).to.equal(`User successfully added, Hi ${username}!`);
   });
 });
