@@ -1,15 +1,21 @@
 {
-  "name": "mocha",
+  "name": "api-automation",
   "version": "1.0.0",
-  "config": {
-    "baseUrl": "https://belajar-bareng.onrender.com/api"
-  },
-  "description": "",
+  "description": "Automated REST API tests for the Belajar Bareng user API (Mocha, Chai, Mochawesome)",
   "main": "index.js",
   "scripts": {
-    "API-Automation_Session7": "mocha API-Automation_Session7 --reporter mochawesome"
+    "test": "mocha",
+    "test:stable": "mocha --grep @KNOWN_BUG --invert",
+    "test:known-bugs": "mocha --grep @KNOWN_BUG",
+    "test:report": "mocha --grep @KNOWN_BUG --invert --reporter mochawesome --reporter-options reportDir=mochawesome-report,reportFilename=index"
   },
-  "keywords": [],
+  "keywords": [
+    "qa",
+    "api-testing",
+    "mocha",
+    "chai",
+    "automation"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
@@ -21,12 +27,11 @@
     "mocha": "^11.8.0",
     "mochawesome": "^8.0.1"
   },
+  "engines": {
+    "node": ">=22.12"
+  },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dikaapd/Homework-session7.git"
-  },
-  "bugs": {
-    "url": "https://github.com/dikaapd/Homework-session7/issues"
-  },
-  "homepage": "https://github.com/dikaapd/Homework-session7#readme"
+    "url": "git+https://github.com/dikaapd/API-Automation.git"
+  }
 }

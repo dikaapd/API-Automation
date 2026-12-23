@@ -1,105 +1,83 @@
-# API-Automation
+# API Automation: Belajar Bareng User API
 
-Automated API tests for the **Belajar Bareng** user-management API, written with [Mocha](https://mochajs.org/) and [Chai](https://www.chaijs.com/) and reported with [Mochawesome](https://github.com/adamgruber/mochawesome). This is the Session 7 homework project.
+[![API tests](https://github.com/dikaapd/API-Automation/actions/workflows/api-tests.yml/badge.svg)](https://github.com/dikaapd/API-Automation/actions/workflows/api-tests.yml)
 
-- **API under test:** `https://belajar-bareng.onrender.com/api`
-- **Test style:** plain Node.js `fetch` calls (Node 18+), no extra HTTP client
+Automated REST API tests for the **Belajar Bareng** user-management API. The suite covers login with a bearer token, reading users, and adding users with positive and negative cases.
 
-## Project Structure
+| | |
+| --- | --- |
+| **API under test** | `https://belajar-bareng.onrender.com/api` |
+| **Stack** | Node.js 22 (built-in `fetch`), Mocha, Chai, Mochawesome |
+| **CI** | GitHub Actions runs the stable suite on every push and pull request, runs the known-bug tests separately, and uploads the HTML report |
+
+## Test cases
+
+| ID | Endpoint | Scenario | Expected result |
+| --- | --- | --- | --- |
+| TC-API-01 | `POST /login` | Valid credentials | `200`, message `Login successful`, token returned |
+| TC-API-02 | `GET /users` | Valid bearer token | `200` |
+| TC-API-03 | `POST /add-user` | New, unique username | `201`, message `User successfully added, Hi <name>!` |
+| TC-API-04 | `POST /add-user` | Empty username | `400`, error `Missing username or age` |
+| TC-API-05 | `POST /add-user` | Age is text (`"abc"`) | `400`, message `Age must be numeric, not text!` (known bug BUG-API-01) |
+| TC-API-06 | `POST /add-user` | Username that already exists | `409`, error `Username already exists` (known bug BUG-API-02) |
+
+Each test creates its own data with a unique username, so the suite gives the same result on every run and does not depend on test order.
+
+## Known bugs
+
+Two tests are tagged `@KNOWN_BUG`. They describe the API's expected behaviour and fail because of open defects. CI runs them on every build in a separate step that does not fail the job, so a fix shows up as soon as it lands.
+
+| ID | Test | Expected | Actual (23 Dec 2026) | Notes |
+| --- | --- | --- | --- | --- |
+| BUG-API-01 | TC-API-05 | `400`, `Age must be numeric, not text!` | `201`, user saved with `"age": "abc"` | Regression: the August 2026 run returned `400`. Invalid data is stored. |
+| BUG-API-02 | TC-API-06 | `409`, `Username already exists` | `400`, `Username "<name>" already exists!` | Duplicate is still rejected, but with the wrong status code and a changed message. |
+
+## Project structure
 
 ```
 API-Automation/
-├── API-Automation_Session7/
-│   ├── GetMethod.js              # Login + GET /users
-│   ├── PostMethod-negative.js    # POST /add-user failure cases
-│   └── PostMethod-positive.js    # POST /add-user success case
-├── mochawesome-report/           # Generated HTML/JSON test report
-├── package.json                  # Scripts, dependencies, base URL config
-└── package-lock.json
+├── tests/
+│   ├── helpers/api.js            # Base URL, login, add-user helpers, unique test data
+│   ├── get-users.test.js         # TC-API-01, TC-API-02
+│   ├── add-user-positive.test.js # TC-API-03
+│   └── add-user-negative.test.js # TC-API-04 to TC-API-06
+├── .github/workflows/api-tests.yml
+├── .mocharc.json                 # Test file pattern and timeout
+└── package.json
 ```
 
-## Prerequisites
+## How to run
 
-- [Node.js](https://nodejs.org/) **18 or newer** (needed for the built-in `fetch`)
-- npm (bundled with Node.js)
-
-## Installation
+Requirements: Node.js 22.12 or newer and npm.
 
 ```bash
-git clone https://github.com/dikaapd/Homework-session7.git
-cd Homework-session7
-npm install
+git clone https://github.com/dikaapd/API-Automation.git
+cd API-Automation
+npm ci
+
+npm test                  # run all tests, including known bugs
+npm run test:stable       # run all tests except known bugs
+npm run test:known-bugs   # run only the known-bug tests
+npm run test:report       # stable tests with an HTML report
 ```
 
-## Running the Tests
+Open `mochawesome-report/index.html` to see the report. The report from each CI run can be downloaded from the **Actions** tab.
 
-```bash
-npm run API-Automation_Session7
-```
+### Configuration
 
-This runs every test file in `API-Automation_Session7/` and writes a report to `mochawesome-report/`. Open `mochawesome-report/mochawesome.html` in a browser to view it.
+Defaults point at the public Belajar Bareng demo API. Override them with environment variables:
 
-To run a single file:
-
-```bash
-npx mocha API-Automation_Session7/GetMethod.js
-```
-
-> Run tests through `npm run` or `npm test`-style scripts. The base URL is read from `process.env.npm_package_config_baseUrl`, which npm only sets when it launches the script. Running `npx mocha` directly will leave `baseUrl` undefined unless you set it yourself:
->
-> ```bash
-> npm_package_config_baseUrl=https://belajar-bareng.onrender.com/api npx mocha API-Automation_Session7/GetMethod.js
-> ```
-
-## Configuration
-
-The API base URL lives in `package.json`:
-
-```json
-"config": {
-  "baseUrl": "https://belajar-bareng.onrender.com/api"
-}
-```
-
-Change it there to point the tests at a different environment.
-
-## Test Coverage
-
-Every suite logs in first as `admin` / `admin` and reuses the returned bearer token.
-
-| File | Suite | Test | Expected result |
-| --- | --- | --- | --- |
-| `GetMethod.js` | View User Feature | Login Valid | `200`, message `Login successful` |
-| | | Get User | `200` on `GET /users` |
-| `PostMethod-positive.js` | Add User Feature | Login Valid | `200`, message `Login successful` |
-| | | Add User positive | `201`, message `User successfully added, Hi Test User 1!` |
-| `PostMethod-negative.js` | Add User Feature | Login Valid | `200`, message `Login successful` |
-| | | Empty Username | `400`, error `Missing username or age` |
-| | | Invalid Age (`"abc"`) | `400`, message `Age must be numeric, not text!` |
-| | | Duplicate Username | `409`, error `Username already exists` |
-
-### Endpoints used
-
-| Method | Endpoint | Auth |
-| --- | --- | --- |
-| `POST` | `/login` | None |
-| `GET` | `/users` | Bearer token |
-| `POST` | `/add-user` | Bearer token |
-
-## Known Issues
-
-- **Duplicate Username test depends on test order.** It tries to add `Test User 1`, which is only created by `PostMethod-positive.js`. Mocha loads files alphabetically, so `PostMethod-negative.js` runs first. On a fresh server the user doesn't exist yet, the API returns `201` instead of `409`, and the test fails. The last saved report shows exactly this (7 of 8 passing). Possible fixes:
-  - create `Test User 1` in a `before` hook inside the negative suite, or
-  - rename the files so the positive test runs first (e.g. `1-PostMethod-positive.js`).
-- **The tests aren't repeatable against a persistent server.** Once `Test User 1` exists, the positive test will fail with a duplicate error on the next run unless the API resets its data.
-- **The hosted API is on Render's free tier**, so the first request after idle time can be slow. If tests time out, raise Mocha's timeout, e.g. `--timeout 20000`.
-- **Credentials are hard-coded** in the test files. Consider moving them into environment variables if this project grows.
-
-## Tech Stack
-
-| Package | Purpose |
+| Variable | Default |
 | --- | --- |
-| `mocha` | Test runner |
-| `chai` | Assertions (`expect`) |
-| `mochawesome` | HTML/JSON test reports |
-| `ajv` | JSON schema validation (installed, not yet used in the tests) |
+| `API_BASE_URL` | `https://belajar-bareng.onrender.com/api` |
+| `API_USERNAME` | `admin` (public demo account) |
+| `API_PASSWORD` | `admin` (public demo account) |
+
+In CI, the workflow reads `API_USERNAME` and `API_PASSWORD` from the repository secrets (**Settings > Secrets and variables > Actions**).
+
+> The API runs on a free Render instance that sleeps when idle, so the first request can take up to a minute. The test timeout is set to 60 seconds for this reason.
+
+## Related projects
+
+- [LoadTest](https://github.com/dikaapd/LoadTest): the same API under load with Apache JMeter
+- [QA portfolio overview](https://github.com/dikaapd)
