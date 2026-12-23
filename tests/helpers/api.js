@@ -19,7 +19,8 @@ async function login(username = API_USERNAME, password = API_PASSWORD) {
 async function getToken() {
   const response = await login();
   if (response.status !== 200) {
-    throw new Error(`Login failed with HTTP ${response.status}`);
+    const body = await response.text();
+    throw new Error(`Login failed with HTTP ${response.status}: ${body}`);
   }
   const data = await response.json();
   return data.token;
