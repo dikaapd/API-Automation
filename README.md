@@ -62,6 +62,8 @@ Defaults point at the public Belajar Bareng demo API. Override them with environ
 | `API_USERNAME` | `admin` (public demo account) |
 | `API_PASSWORD` | `admin` (public demo account) |
 
+In CI, the workflow reads `API_USERNAME` and `API_PASSWORD` from the repository secrets (**Settings > Secrets and variables > Actions**).
+
 > The API runs on a free Render instance that sleeps when idle, so the first request can take up to a minute. The test timeout is set to 60 seconds for this reason.
 
 ## Related projects

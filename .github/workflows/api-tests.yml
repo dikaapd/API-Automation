@@ -31,8 +31,14 @@ jobs:
       - name: Wake up the API server
         run: curl --silent --max-time 90 --output /dev/null https://belajar-bareng.onrender.com/api/users || true
 
+      # Set API_USERNAME and API_PASSWORD as repository secrets to use your
+      # own Belajar Bareng account. Without them the helper falls back to the
+      # demo account.
       - name: Run tests with Mochawesome report
         run: npm run test:report
+        env:
+          API_USERNAME: ${{ secrets.API_USERNAME }}
+          API_PASSWORD: ${{ secrets.API_PASSWORD }}
 
       - name: Upload test report
         if: always()
