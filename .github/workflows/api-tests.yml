@@ -34,8 +34,18 @@ jobs:
       # Set API_USERNAME and API_PASSWORD as repository secrets to use your
       # own Belajar Bareng account. Without them the helper falls back to the
       # demo account.
-      - name: Run tests with Mochawesome report
+      - name: Run stable tests with Mochawesome report
         run: npm run test:report
+        env:
+          API_USERNAME: ${{ secrets.API_USERNAME }}
+          API_PASSWORD: ${{ secrets.API_PASSWORD }}
+
+      # These tests document open API defects (see README, "Known bugs").
+      # They run on every build so a fix is noticed, but do not fail the job.
+      - name: Run known-bug tests (expected to fail until the API is fixed)
+        if: always()
+        continue-on-error: true
+        run: npm run test:known-bugs
         env:
           API_USERNAME: ${{ secrets.API_USERNAME }}
           API_PASSWORD: ${{ secrets.API_PASSWORD }}

@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "mocha",
-    "test:report": "mocha --reporter mochawesome --reporter-options reportDir=mochawesome-report,reportFilename=index"
+    "test:stable": "mocha --grep @KNOWN_BUG --invert",
+    "test:known-bugs": "mocha --grep @KNOWN_BUG",
+    "test:report": "mocha --grep @KNOWN_BUG --invert --reporter mochawesome --reporter-options reportDir=mochawesome-report,reportFilename=index"
   },
   "keywords": [
     "qa",

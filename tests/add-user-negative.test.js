@@ -16,7 +16,8 @@ describe("Add User feature (negative)", function () {
     expect(data.error).to.equal("Missing username or age");
   });
 
-  it("TC-API-05 Non-numeric age returns 400", async function () {
+  // Known bug BUG-API-01 (found 23 Dec 2026): the API now accepts a text age and returns 201.
+  it("TC-API-05 Non-numeric age returns 400 @KNOWN_BUG", async function () {
     const response = await addUser(token, {
       username: uniqueUsername(),
       age: "abc",
@@ -27,7 +28,8 @@ describe("Add User feature (negative)", function () {
     expect(data.message).to.equal("Age must be numeric, not text!");
   });
 
-  it("TC-API-06 Duplicate username returns 409", async function () {
+  // Known bug BUG-API-02 (found 23 Dec 2026): the API now returns 400 instead of 409.
+  it("TC-API-06 Duplicate username returns 409 @KNOWN_BUG", async function () {
     // Arrange: create the user first, so the test does not rely on old data.
     const username = uniqueUsername();
     const first = await addUser(token, { username, age: 30 });

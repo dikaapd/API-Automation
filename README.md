@@ -8,7 +8,7 @@ Automated REST API tests for the **Belajar Bareng** user-management API. The sui
 | --- | --- |
 | **API under test** | `https://belajar-bareng.onrender.com/api` |
 | **Stack** | Node.js 22 (built-in `fetch`), Mocha, Chai, Mochawesome |
-| **CI** | GitHub Actions runs the suite on every push and pull request and uploads the HTML report |
+| **CI** | GitHub Actions runs the stable suite on every push and pull request, runs the known-bug tests separately, and uploads the HTML report |
 
 ## Test cases
 
@@ -18,10 +18,19 @@ Automated REST API tests for the **Belajar Bareng** user-management API. The sui
 | TC-API-02 | `GET /users` | Valid bearer token | `200` |
 | TC-API-03 | `POST /add-user` | New, unique username | `201`, message `User successfully added, Hi <name>!` |
 | TC-API-04 | `POST /add-user` | Empty username | `400`, error `Missing username or age` |
-| TC-API-05 | `POST /add-user` | Age is text (`"abc"`) | `400`, message `Age must be numeric, not text!` |
-| TC-API-06 | `POST /add-user` | Username that already exists | `409`, error `Username already exists` |
+| TC-API-05 | `POST /add-user` | Age is text (`"abc"`) | `400`, message `Age must be numeric, not text!` (known bug BUG-API-01) |
+| TC-API-06 | `POST /add-user` | Username that already exists | `409`, error `Username already exists` (known bug BUG-API-02) |
 
 Each test creates its own data with a unique username, so the suite gives the same result on every run and does not depend on test order.
+
+## Known bugs
+
+Two tests are tagged `@KNOWN_BUG`. They describe the API's expected behaviour and fail because of open defects. CI runs them on every build in a separate step that does not fail the job, so a fix shows up as soon as it lands.
+
+| ID | Test | Expected | Actual (23 Dec 2026) | Notes |
+| --- | --- | --- | --- | --- |
+| BUG-API-01 | TC-API-05 | `400`, `Age must be numeric, not text!` | `201`, user saved with `"age": "abc"` | Regression: the August 2026 run returned `400`. Invalid data is stored. |
+| BUG-API-02 | TC-API-06 | `409`, `Username already exists` | `400`, `Username "<name>" already exists!` | Duplicate is still rejected, but with the wrong status code and a changed message. |
 
 ## Project structure
 
@@ -46,8 +55,10 @@ git clone https://github.com/dikaapd/API-Automation.git
 cd API-Automation
 npm ci
 
-npm test              # run all tests in the terminal
-npm run test:report   # run all tests and write an HTML report
+npm test                  # run all tests, including known bugs
+npm run test:stable       # run all tests except known bugs
+npm run test:known-bugs   # run only the known-bug tests
+npm run test:report       # stable tests with an HTML report
 ```
 
 Open `mochawesome-report/index.html` to see the report. The report from each CI run can be downloaded from the **Actions** tab.
